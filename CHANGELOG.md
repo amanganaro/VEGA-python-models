@@ -52,6 +52,6 @@ before this one carried a number.
 
 Measurements are reported in `descriptors/cddd_1_1_0/VERIFICA-PORTING-NUMPY.md`.
 
-The descriptors feed all 29 models in this repository, and their values change in the last digits,
-so each model's minor version should be bumped when this is released. That bump has not been made
-yet: the model folders still carry the versions they had.
+The descriptors feed all 29 models in this repository and their values change in the last digits,
+but the models keep the versions they had: the predictions were measured not to change, beyond a
+voting model moving a probability by a few votes out of 350 without altering any class.
