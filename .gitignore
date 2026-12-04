@@ -1,1 +1,8 @@
 .idea/
+*.iml
+target/
+__pycache__/
+*.pyc
+
+# Fingerprint caches rebuilt at run time by the applicability domain
+*.fp_r*_n*.pkl
