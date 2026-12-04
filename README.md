@@ -75,26 +75,30 @@ and separate processes.
 
 The guarantee above is that **one installation always answers the same way**. It is not that two
 different machines produce identical values, which was never true of the TensorFlow implementation
-either. Three things are worth knowing.
+either. Three things are worth knowing before installing this anywhere new.
 
 **The library is not chosen by the environment file.** `VEGA_global_V3.yml` names `numpy` and
 `pytorch`, not a BLAS. Conda resolves one, and which one depends on the rest of the environment:
 here it is Intel MKL, pulled in as a dependency of `pytorch`. Without `pytorch` the same file would
-most likely bring OpenBLAS instead, whose kernels have a different geometry. The environment file
-also does not pin the MKL version, so installing it again later can produce a different one. Pinning
-`mkl` and `libblas` explicitly, or shipping a lock file, is what it would take to freeze this.
+most likely bring OpenBLAS instead, whose kernels have a different geometry. The version is not
+pinned either, so installing the file again later can produce a different one.
 
-**The library picks its code path from the CPU, at run time.** MKL selects between SSE, AVX2 and
-AVX-512 kernels according to the processor it finds. Forcing those paths with `MKL_CBWR` on one
-machine changes the descriptors in their last digits, so processors of different generations can
-disagree. On non-x86 hardware, such as Apple Silicon, MKL is not available at all and a different
-library takes over.
+**It also changes with the operating system and the processor.** MKL exists for Windows and Linux
+on x86-64 only: on Apple Silicon there is no MKL at all and conda installs Accelerate or OpenBLAS
+instead, and on macOS with Intel chips MKL has been frozen for years. On AMD processors MKL runs,
+but it recognises the chip as not being Intel and may take a more conservative path. Even between
+two Intel machines it chooses between SSE, AVX2 and AVX-512 kernels according to what it finds.
+Each of those choices changes the descriptors in their last digits.
 
-**The block size was verified against this, not assumed.** 16 rows came back uniform on every MKL
-code path tried and from 1 to 12 threads. The behaviour that made the problem visible — panels of
-six rows, with a remainder of two summed differently — belongs to MKL's AVX2 kernels; under its
-portable path, block sizes of 8, 32 and 64 are uniform too. Sixteen is the conservative choice that
-held everywhere.
+Pinning `mkl` in the environment file is therefore not the way out: it would make the environment
+impossible to install on Apple Silicon, and it still would not pin the code path.
+
+**The block size was verified against this, not assumed — but on one machine.** 16 rows came back
+uniform on every MKL code path tried and from 1 to 12 threads, on Windows with an Intel CPU. The
+behaviour that made the problem visible — panels of six rows, with a remainder of two summed
+differently — belongs to MKL's AVX2 kernels, so it is the geometry of those kernels rather than a
+law of matrix multiplication. Sixteen is the conservative choice that held everywhere it was tried,
+and it has not been tried on Apple Silicon, on AMD, or against OpenBLAS.
 
 The practical rule: **run `tools/check_encoder_determinism.py` on any machine these models are
 deployed to**, and again after changing the CPU, NumPy or the BLAS. If it ever fails,
