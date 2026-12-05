@@ -1,0 +1,23 @@
+# Environment for the two scripts in this directory, which are the only part of the CDDD
+# descriptor calculation that still needs TensorFlow. They are run by hand, offline, and never
+# as part of VEGA: do not install this alongside the models, build it on its own with
+#
+#     conda env create -f VEGA_cddd_tools.yml
+#
+# The versions are the ones of VEGA_cddd_V2, the environment the checkpoint was produced and used
+# in, so that the reference values these scripts compute come from the original implementation.
+# absl-py is pinned because later versions break TensorFlow 1.10.
+#
+# Reduced to what the two scripts import: numpy and tensorflow. The cddd package, RDKit, pandas
+# and scikit-learn of the original file are not needed here, and the cddd wheel is no longer in
+# the working tree.
+name: VEGA_cddd_tools
+channels:
+  - conda-forge
+  - nodefaults
+
+dependencies:
+  - python=3.6
+  - numpy=1.19
+  - tensorflow=1.10
+  - absl-py=0.5.0

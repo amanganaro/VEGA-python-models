@@ -6,7 +6,13 @@ reference values: nothing in the VEGA descriptor calculation uses it.
 
 The graph is written against the TensorFlow 1.x API, reached through tf.compat.v1 when a
 TensorFlow 2 is installed, so that the same script can be run both in the old environment the
-model was trained and used in and in a modern one.
+model was trained and used in and in a modern one. Running it under both is how the 3.5e-06 the
+README quotes, the disagreement between two TensorFlow versions on the same checkpoint, was
+measured.
+
+VEGA_cddd_tools.yml, beside this script, builds the old one: TensorFlow 1.10 on Python 3.6, the
+reference. Build it on its own and not into VEGA_global_V3, which the models keep free of
+TensorFlow.
 
 Usage:
     python tf_reference_encoder.py --smiles-file FILE --output FILE [--batch-size N]

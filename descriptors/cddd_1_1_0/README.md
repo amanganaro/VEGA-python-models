@@ -33,6 +33,7 @@ and RDKit are needed.
 | `encoder_model/cddd_encoder.npz` | The trained weights and the token vocabulary. |
 | `tools/export_encoder_weights.py` | Rebuilds that archive from the original TensorFlow checkpoint. |
 | `tools/tf_reference_encoder.py` | Computes descriptors with TensorFlow, to compare against. |
+| `tools/VEGA_cddd_tools.yml` | The environment those two scripts run in. Not the one VEGA uses. |
 
 `../../tools/check_encoder_determinism.py` checks that the descriptors of a molecule do not depend
 on which molecules are submitted with it.
@@ -52,6 +53,18 @@ recurrence, not a difference in the model.
 
 The checkpoint and the `cddd` package are no longer in the working tree; `tools/export_encoder_weights.py`
 says how to restore them from the history if the archive ever has to be rebuilt.
+
+The two scripts under `tools/` are the only files left that import TensorFlow. They are ours, for
+work done offline and by hand — rebuilding the weight archive, or producing reference values to
+check the NumPy encoder against — and nothing VEGA runs uses them. **Do not run them in
+`VEGA_global_V3`**, which exists to be as small as the models need: build their own environment,
+
+```
+conda env create -f tools/VEGA_cddd_tools.yml
+```
+
+which pins the TensorFlow 1.10 and Python 3.6 the checkpoint was produced in. `export_encoder_weights.py`
+also needs the checkpoint and the vocabulary restored from the history, as its docstring explains.
 
 ## Reproducibility
 

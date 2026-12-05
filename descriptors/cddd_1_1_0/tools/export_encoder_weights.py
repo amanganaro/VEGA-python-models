@@ -29,6 +29,8 @@ NumPy, so that is where the restored files land and not beside this script. Poin
                                      --vocabulary ../../cddd/cddd/data/indices_char.npy
 
 Everything the descriptor calculation does at run time is in cddd_encoder.py and needs none of this.
+Run this in its own environment, built from VEGA_cddd_tools.yml beside this script, and not in
+VEGA_global_V3: the models have no use for TensorFlow.
 
 Usage:
     python export_encoder_weights.py [--model-dir DIR] [--vocabulary FILE] [--output FILE]

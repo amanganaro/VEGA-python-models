@@ -55,6 +55,10 @@ before this one carried a number.
   `MANIFEST.in`, the Dockerfile and the TensorFlow 1.10 environment files.
   `descriptors/cddd_1_1_0/tools/export_encoder_weights.py` says how to restore what it needs from the
   history if the weight archive ever has to be rebuilt.
+- The two scripts under `descriptors/cddd_1_1_0/tools/`, the last files that import TensorFlow, now
+  carry their own `VEGA_cddd_tools.yml`: TensorFlow 1.10 on Python 3.6, built by hand when one of
+  them has to be run. They are offline tools and nothing VEGA runs uses them, so they no longer
+  lean on the environment the models share.
 
 Measurements are reported in `descriptors/cddd_1_1_0/VERIFICA-PORTING-NUMPY.md`.
 
