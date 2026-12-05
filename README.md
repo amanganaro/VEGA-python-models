@@ -12,8 +12,13 @@ are built on.
 | `tools/` | Checks that are not part of any single model. |
 
 Each model folder holds an `app-<name>.py` entry point, the trained model it loads, and the conda
-environment files it runs under (`VEGA_global_V2.yml`, `VEGA_global_V3.yml`). A model reads a CSV of
-descriptors and writes its predictions; it does not compute descriptors itself.
+environment file it runs under, `VEGA_global_V3.yml`. A model reads a CSV of descriptors and writes
+its predictions; it does not compute descriptors itself.
+
+The environment file is the same in every folder and in `descriptors/cddd_1_1_0/`, and it must stay
+so: VEGA creates `VEGA_global_V3` from whichever folder needs it first, and the packaged environment
+VEGA ships on Windows is built from this file. Each folder keeps its own copy so that a model can be
+used on its own; a change to the environment goes to every copy.
 
 Every module carries its own version, so the repository has no single released state: it gets
 neither tags nor a `release` branch, and the released set is recorded by `VegaModels-All`.

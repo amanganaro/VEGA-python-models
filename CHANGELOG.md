@@ -64,3 +64,11 @@ weights are untouched, and a model folder is versioned for what it contains. Wha
 model as VEGA delivers it, which is the Python model plus the descriptors it is fed: the Java
 modules of VEGA-models-human and VEGA-models-other therefore take a new revision, and the
 `<Version>` of each model XML is aligned to the version of the module that carries it.
+
+### Environment files
+
+`ppard-ontox_1_0_0` and `pparg-ontox_1_0_0` carried an older `VEGA_global_V3.yml`, with packages
+from pip and only upper bounds on their versions; it is now the same file as every other model and
+as `descriptors/cddd_1_1_0`, the one the packaged environment is built from. Each folder keeps its
+own copy, so that a model can be used on its own, and the copies are meant to stay identical.
+`VEGA_global_V2.yml`, used by nothing, is removed from every folder. Predictions do not change.
