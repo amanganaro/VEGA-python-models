@@ -20,7 +20,7 @@ named by its index, holding the original SMILES, its preprocessed form and the c
 `cddd_512`. A molecule that RDKit cannot read, or that falls outside the range the model was
 trained on, keeps its row but has no descriptors.
 
-The environment is `VEGA_global_V3`, the one the other VEGA python models use. Only NumPy, pandas
+The environment is `VEGA_global_V4`, the one the other VEGA python models use. Only NumPy, pandas
 and RDKit are needed.
 
 ## What is in this directory
@@ -57,7 +57,7 @@ says how to restore them from the history if the archive ever has to be rebuilt.
 The two scripts under `tools/` are the only files left that import TensorFlow. They are ours, for
 work done offline and by hand — rebuilding the weight archive, or producing reference values to
 check the NumPy encoder against — and nothing VEGA runs uses them. **Do not run them in
-`VEGA_global_V3`**, which exists to be as small as the models need: build their own environment,
+`VEGA_global_V4`**, which exists to be as small as the models need: build their own environment,
 
 ```
 conda env create -f tools/VEGA_cddd_tools.yml

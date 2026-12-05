@@ -12,11 +12,11 @@ are built on.
 | `tools/` | Checks that are not part of any single model. |
 
 Each model folder holds an `app-<name>.py` entry point, the trained model it loads, and the conda
-environment file it runs under, `VEGA_global_V3.yml`. A model reads a CSV of descriptors and writes
+environment file it runs under, `VEGA_global_V4.yml`. A model reads a CSV of descriptors and writes
 its predictions; it does not compute descriptors itself.
 
 The environment file is the same in every folder and in `descriptors/cddd_1_1_0/`, and it must stay
-so: VEGA creates `VEGA_global_V3` from whichever folder needs it first, and the packaged environment
+so: VEGA creates `VEGA_global_V4` from whichever folder needs it first, and the packaged environment
 VEGA ships on Windows is built from this file. Each folder keeps its own copy so that a model can be
 used on its own; a change to the environment goes to every copy.
 
@@ -82,7 +82,7 @@ The guarantee above is that **one installation always answers the same way**. It
 different machines produce identical values, which was never true of the TensorFlow implementation
 either. Three things are worth knowing before installing this anywhere new.
 
-**The library is not chosen by the environment file.** `VEGA_global_V3.yml` names `numpy` and
+**The library is not chosen by the environment file.** `VEGA_global_V4.yml` names `numpy` and
 `pytorch`, not a BLAS. Conda resolves one, and which one depends on the rest of the environment:
 here it is Intel MKL, pulled in as a dependency of `pytorch`. Without `pytorch` the same file would
 most likely bring OpenBLAS instead, whose kernels have a different geometry. The version is not

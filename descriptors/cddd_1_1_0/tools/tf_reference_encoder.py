@@ -11,7 +11,7 @@ README quotes, the disagreement between two TensorFlow versions on the same chec
 measured.
 
 VEGA_cddd_tools.yml, beside this script, builds the old one: TensorFlow 1.10 on Python 3.6, the
-reference. Build it on its own and not into VEGA_global_V3, which the models keep free of
+reference. Build it on its own and not into VEGA_global_V4, which the models keep free of
 TensorFlow.
 
 Usage:

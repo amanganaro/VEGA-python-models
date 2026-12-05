@@ -25,7 +25,7 @@ All'inferenza serve il solo encoder: 15 variabili, **100,2 MB**, cioè circa un 
 |---|---|---|
 | modello su disco | 635 MB (checkpoint TF) | 100 MB (`encoder_model/cddd_encoder.npz`) |
 | dipendenze | TensorFlow 1.10, Python 3.6 | numpy, pandas, rdkit |
-| ambiente | `VEGA_cddd_V2` dedicato | `VEGA_global_V3`, lo stesso degli altri moduli |
+| ambiente | `VEGA_cddd_V2` dedicato | `VEGA_global_V4`, lo stesso degli altri moduli |
 
 ## Architettura riprodotta
 
@@ -56,8 +56,8 @@ righe scartate, stessi SMILES preprocessati, scarto massimo 1,6e-06.
 ## Preprocessing e versione di rdkit
 
 Il preprocessing è stato eseguito su tutte le 5767 molecole dei dataset con rdkit 2021.03.5
-(ambiente antico) e rdkit 2023.03.3 (`VEGA_global_V3`): gli SMILES prodotti sono **identici**. È il
-motivo per cui si può usare `VEGA_global_V3` senza costruire un ambiente dedicato.
+(ambiente antico) e rdkit 2023.03.3 (`VEGA_global_V4`): gli SMILES prodotti sono **identici**. È il
+motivo per cui si può usare `VEGA_global_V4` senza costruire un ambiente dedicato.
 
 Una correzione necessaria: l'originale restituiva `np.float("nan")` in caso di errore. Quell'alias
 è stato rimosso in NumPy 1.24, quindi su NumPy recente sollevava un'eccezione proprio dentro il

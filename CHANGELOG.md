@@ -8,6 +8,26 @@ This file starts on 2026-12-04. Earlier changes are recorded only in the git his
 
 ## Unreleased
 
+### The environment is now VEGA_global_V4, without TensorFlow
+
+`VEGA_global_V3.yml` installed `tensorflow==2.10.0` through pip. Nothing used it: no Python script
+of any model imports TensorFlow or Keras, and the string appears nowhere in the model archives
+except in that line. It was a leftover of `VEGA_global_V2` — the only code that ever imported
+TensorFlow is CDDD, which ran it as 1.10 on Python 3.6 in the separate `VEGA_cddd_V2` environment,
+and which has read its weights with NumPy since 1.1.0. The line cost 1.3 GB of the 2.3 GB packed
+environment VEGA ships on Windows.
+
+- The line is gone, and so is `pip`, which was there only to carry it. Conda installs pip anyway as
+  a dependency of other packages, so nothing is lost.
+- The environment is **renamed** `VEGA_global_V3` → `VEGA_global_V4`, in the name of the file and in
+  its `name:` field. An environment that is already on disk is never updated — the only check is
+  that its interpreter reports a version — so a new name is what makes an installation build the
+  smaller environment instead of keeping the old one. It also requires VEGA Core to look for
+  `VEGA_global_V4`, and the model archives to carry the renamed file.
+- Nothing else changes. The environment resolves to the same package versions as before, down to the
+  same BLAS (`libblas` built against MKL 2024.2.2), which is what the descriptors depend on: the
+  predictions are unchanged, and no model version is bumped.
+
 ### CDDD descriptors 1.1.0: encoder moved from TensorFlow to NumPy
 
 The descriptors no longer use TensorFlow. The encoder — a character embedding, three GRU layers and

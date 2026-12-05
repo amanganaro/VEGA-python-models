@@ -1,4 +1,4 @@
-name: VEGA_global_V3
+name: VEGA_global_V4
 channels:
   - conda-forge
   - rdkit
@@ -13,6 +13,3 @@ dependencies:
   - scikit-learn=1.6
   - xgboost=2.1
   - pypmml=0.9
-  - pip
-  - pip:
-    - tensorflow==2.10.0
