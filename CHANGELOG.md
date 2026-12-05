@@ -36,10 +36,16 @@ before this one carried a number.
   about the installed math library.
 - **Speed.** 44 molecules end to end: 2.5 s against 24.6 s. Model load: 0.13 s against about 4.7 s.
   On long lists the NumPy encoder is slower, 226 s against about 90 s for 5456 molecules.
-- **Effect on predictions**, measured on 1500 molecules: no class changed for `ace-ontox`, whose
-  probability moved on 37 molecules by 1 to 16 votes out of 350; `dili-bayer` moved by at most
-  1.2e-06 on outputs spanning [0, 1]; `mitochondrial-dysfunction` was byte-identical, applicability
-  domain included.
+- **Effect on predictions.** A first measurement on 1500 molecules found no change of class. The
+  VEGA regression, run afterwards on the whole training set of every model and on the golden
+  dataset, found four: three molecules of `ace-ontox` and one of `bmp-ontox` cross the 0.5
+  boundary, out of 575 and 574 molecules respectively. All four sat within 0.02 of the boundary
+  and moved by 0.02 to 0.04, that is 7 to 13 votes out of 350; the direction is not systematic
+  (`ace-ontox` gains three Active, `bmp-ontox` loses one). Eighteen of the 29 models are identical
+  on both datasets; nine others move a probability without changing any class, by at most 0.17
+  (`thra-ontox`) and 0.12 (`bsep-ontox`). `dili-bayer` moves by at most 1e-04 on the rounded
+  standard deviation, with no change of class or applicability domain, and
+  `mitochondrial-dysfunction`, `apical-cardio-tox` and `cardio-tox-multitask` are identical.
 - A preprocessing bug was fixed along the way: the original returned `np.float("nan")` on failure,
   an alias removed in NumPy 1.24, which turned every unparsable SMILES into a crash on a current
   NumPy.
@@ -52,6 +58,9 @@ before this one carried a number.
 
 Measurements are reported in `descriptors/cddd_1_1_0/VERIFICA-PORTING-NUMPY.md`.
 
-The descriptors feed all 29 models in this repository and their values change in the last digits,
-but the models keep the versions they had: the predictions were measured not to change, beyond a
-voting model moving a probability by a few votes out of 350 without altering any class.
+The descriptors feed all 29 models in this repository, so every prediction rests on values that
+changed. The Python models themselves keep the versions in their folder names: their code and their
+weights are untouched, and a model folder is versioned for what it contains. What changed is the
+model as VEGA delivers it, which is the Python model plus the descriptors it is fed: the Java
+modules of VEGA-models-human and VEGA-models-other therefore take a new revision, and the
+`<Version>` of each model XML is aligned to the version of the module that carries it.
